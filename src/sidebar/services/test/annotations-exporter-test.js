@@ -398,23 +398,48 @@ ${formattedNow},John Doe,,http://example.com,My group,Annotation,,Annotation tex
       <table>
         <tbody style="vertical-align:top;">
           <tr>
-            <td>Group:</td>
+            <th
+              scope="row"
+              style="text-align:left;font-weight:normal;"
+            >
+              Group:
+            </th>
             <td>My group</td>
           </tr>
           <tr>
-            <td>Total users:</td>
+            <th
+              scope="row"
+              style="text-align:left;font-weight:normal;"
+            >
+              Total users:
+            </th>
             <td>2</td>
           </tr>
           <tr>
-            <td>Users:</td>
+            <th
+              scope="row"
+              style="text-align:left;font-weight:normal;"
+            >
+              Users:
+            </th>
             <td>jane, bill</td>
           </tr>
           <tr>
-            <td>Total annotations:</td>
+            <th
+              scope="row"
+              style="text-align:left;font-weight:normal;"
+            >
+              Total annotations:
+            </th>
             <td>4</td>
           </tr>
           <tr>
-            <td>Total replies:</td>
+            <th
+              scope="row"
+              style="text-align:left;font-weight:normal;"
+            >
+              Total replies:
+            </th>
             <td>1</td>
           </tr>
         </tbody>
@@ -428,27 +453,52 @@ ${formattedNow},John Doe,,http://example.com,My group,Annotation,,Annotation tex
         <table>
           <tbody style="vertical-align:top;">
             <tr>
-              <td>Created at:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Created at:
+              </th>
               <td>
                 <time datetime="${isoDate}">${formattedNow}</time>
               </td>
             </tr>
             <tr>
-              <td>Author:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Author:
+              </th>
               <td>jane</td>
             </tr>
             <tr>
-              <td>Type:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Type:
+              </th>
               <td>Annotation</td>
             </tr>
             <tr>
-              <td>Quote:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Quote:
+              </th>
               <td>
                 <blockquote style="margin:0px;">The quote</blockquote>
               </td>
             </tr>
             <tr>
-              <td>Comment:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Comment:
+              </th>
               <td>
                 <p>This includes markdown</p>
                 <ol>
@@ -459,7 +509,12 @@ ${formattedNow},John Doe,,http://example.com,My group,Annotation,,Annotation tex
               </td>
             </tr>
             <tr>
-              <td>Tags:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Tags:
+              </th>
               <td>foo, bar</td>
             </tr>
           </tbody>
@@ -470,35 +525,70 @@ ${formattedNow},John Doe,,http://example.com,My group,Annotation,,Annotation tex
         <table>
           <tbody style="vertical-align:top;">
             <tr>
-              <td>Created at:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Created at:
+              </th>
               <td>
                 <time datetime="${isoDate}">${formattedNow}</time>
               </td>
             </tr>
             <tr>
-              <td>Author:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Author:
+              </th>
               <td>bill</td>
             </tr>
             <tr>
-              <td>Page:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Page:
+              </th>
               <td>23</td>
             </tr>
             <tr>
-              <td>Type:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Type:
+              </th>
               <td>Annotation</td>
             </tr>
             <tr>
-              <td>Quote:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Quote:
+              </th>
               <td>
                 <blockquote style="margin:0px;">includes &lt;p>HTML&lt;/p> tags</blockquote>
               </td>
             </tr>
             <tr>
-              <td>Comment:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Comment:
+              </th>
               <td>Annotation text</td>
             </tr>
             <tr>
-              <td>Tags:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Tags:
+              </th>
               <td>tag_1, tag_2</td>
             </tr>
           </tbody>
@@ -509,25 +599,50 @@ ${formattedNow},John Doe,,http://example.com,My group,Annotation,,Annotation tex
         <table>
           <tbody style="vertical-align:top;">
             <tr>
-              <td>Created at:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Created at:
+              </th>
               <td>
                 <time datetime="${isoDate}">${formattedNow}</time>
               </td>
             </tr>
             <tr>
-              <td>Author:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Author:
+              </th>
               <td>bill</td>
             </tr>
             <tr>
-              <td>Page:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Page:
+              </th>
               <td>iii</td>
             </tr>
             <tr>
-              <td>Type:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Type:
+              </th>
               <td>Reply</td>
             </tr>
             <tr>
-              <td>Comment:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Comment:
+              </th>
               <td>Annotation text</td>
             </tr>
           </tbody>
@@ -538,25 +653,50 @@ ${formattedNow},John Doe,,http://example.com,My group,Annotation,,Annotation tex
         <table>
           <tbody style="vertical-align:top;">
             <tr>
-              <td>Created at:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Created at:
+              </th>
               <td>
                 <time datetime="${isoDate}">${formattedNow}</time>
               </td>
             </tr>
             <tr>
-              <td>Author:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Author:
+              </th>
               <td>bill</td>
             </tr>
             <tr>
-              <td>Type:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Type:
+              </th>
               <td>Annotation</td>
             </tr>
             <tr>
-              <td>Description:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Description:
+              </th>
               <td>an image</td>
             </tr>
             <tr>
-              <td>Comment:</td>
+              <th
+                scope="row"
+                style="text-align:left;font-weight:normal;"
+              >
+                Comment:
+              </th>
               <td>Annotation text</td>
             </tr>
           </tbody>
