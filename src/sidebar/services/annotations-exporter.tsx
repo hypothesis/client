@@ -2,6 +2,7 @@ import {
   documentMetadata,
   renderMathAndMarkdown,
 } from '@hypothesis/annotation-ui';
+import type { ComponentChildren } from 'preact';
 import renderToString from 'preact-render-to-string/jsx';
 
 import type { CSVSeparator } from '../../shared/csv';
@@ -48,6 +49,21 @@ export type CSVExportOptions = CommonExportOptions & {
 };
 
 export type HTMLExportOptions = TextExportOptions;
+
+/**
+ * Label cell ("Author:", "Tags:", etc.) of a row in the HTML export's tables.
+ *
+ * It is a row header (`scope="row"`), which marks it as the header for the
+ * other cells in its row. It is styled to look like the plain cells it
+ * replaces.
+ */
+function RowHeader({ children }: { children: ComponentChildren }) {
+  return (
+    <th scope="row" style={{ textAlign: 'left', fontWeight: 'normal' }}>
+      {children}
+    </th>
+  );
+}
 
 /**
  * Generates annotations exports
@@ -223,23 +239,23 @@ export class AnnotationsExporter {
             <table>
               <tbody style={{ verticalAlign: 'top' }}>
                 <tr>
-                  <td>Group:</td>
+                  <RowHeader>Group:</RowHeader>
                   <td>{groupName}</td>
                 </tr>
                 <tr>
-                  <td>Total users:</td>
+                  <RowHeader>Total users:</RowHeader>
                   <td>{uniqueUsers.length}</td>
                 </tr>
                 <tr>
-                  <td>Users:</td>
+                  <RowHeader>Users:</RowHeader>
                   <td>{uniqueUsers.join(', ')}</td>
                 </tr>
                 <tr>
-                  <td>Total annotations:</td>
+                  <RowHeader>Total annotations:</RowHeader>
                   <td>{annotations.length}</td>
                 </tr>
                 <tr>
-                  <td>Total replies:</td>
+                  <RowHeader>Total replies:</RowHeader>
                   <td>{replies.length}</td>
                 </tr>
               </tbody>
@@ -268,7 +284,7 @@ export class AnnotationsExporter {
                   <table>
                     <tbody style={{ verticalAlign: 'top' }}>
                       <tr>
-                        <td>Created at:</td>
+                        <RowHeader>Created at:</RowHeader>
                         <td>
                           <time dateTime={annotation.created}>
                             {formatSortableDateTime(
@@ -278,22 +294,22 @@ export class AnnotationsExporter {
                         </td>
                       </tr>
                       <tr>
-                        <td>Author:</td>
+                        <RowHeader>Author:</RowHeader>
                         <td>{extractUsername(annotation)}</td>
                       </tr>
                       {page && (
                         <tr>
-                          <td>Page:</td>
+                          <RowHeader>Page:</RowHeader>
                           <td>{page}</td>
                         </tr>
                       )}
                       <tr>
-                        <td>Type:</td>
+                        <RowHeader>Type:</RowHeader>
                         <td>{annotationRole(annotation, this._settings)}</td>
                       </tr>
                       {annotationQuote && (
                         <tr>
-                          <td>Quote:</td>
+                          <RowHeader>Quote:</RowHeader>
                           <td>
                             <blockquote style={{ margin: 0 }}>
                               {annotationQuote}
@@ -303,12 +319,12 @@ export class AnnotationsExporter {
                       )}
                       {annotationDescription && (
                         <tr>
-                          <td>Description:</td>
+                          <RowHeader>Description:</RowHeader>
                           <td>{annotationDescription}</td>
                         </tr>
                       )}
                       <tr>
-                        <td>Comment:</td>
+                        <RowHeader>Comment:</RowHeader>
                         <td
                           dangerouslySetInnerHTML={{
                             __html: comment,
@@ -317,7 +333,7 @@ export class AnnotationsExporter {
                       </tr>
                       {annotation.tags.length > 0 && (
                         <tr>
-                          <td>Tags:</td>
+                          <RowHeader>Tags:</RowHeader>
                           <td>{annotation.tags.join(', ')}</td>
                         </tr>
                       )}
