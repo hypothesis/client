@@ -167,5 +167,35 @@ describe('markdown commands', () => {
         'one ![<sel>Description</sel>](http://foobar.com) three',
       );
     });
+
+    it('converts text to image links', () => {
+      const output = linkify(
+        'one <sel>two</sel> three',
+        commands.LinkType.IMAGE_LINK,
+      );
+      assert.equal(
+        formatState(output),
+        'one ![two](<sel>http://example.com/insert-your-link-here</sel>) three',
+      );
+    });
+
+    it('inserts placeholder alt text when inserting an image with nothing selected', () => {
+      const output = linkify(
+        'one <sel></sel>three',
+        commands.LinkType.IMAGE_LINK,
+      );
+      assert.equal(
+        formatState(output),
+        'one ![Describe this image](<sel>http://example.com/insert-your-link-here</sel>)three',
+      );
+    });
+
+    it('leaves the label empty when inserting a link with nothing selected', () => {
+      const output = linkify('one <sel></sel>three');
+      assert.equal(
+        formatState(output),
+        'one [](<sel>http://example.com/insert-your-link-here</sel>)three',
+      );
+    });
   });
 });
