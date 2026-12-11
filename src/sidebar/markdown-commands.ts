@@ -117,7 +117,14 @@ export function convertSelectionToLink(
   } else {
     // Selection is not a URL, wrap it with a link and use the selection as
     // the label. Change the selection to the dummy link.
-    const beforeURL = linkPrefix + '[' + selection + '](';
+    //
+    // An image inserted with nothing selected gets placeholder alt text that
+    // reads as an instruction, instead of empty alt text.
+    let label = selection;
+    if (linkType === LinkType.IMAGE_LINK && selection === '') {
+      label = 'Describe this image';
+    }
+    const beforeURL = linkPrefix + '[' + label + '](';
     const dummyLink = 'http://example.com/insert-your-link-here';
     newState = replaceText(
       state,
