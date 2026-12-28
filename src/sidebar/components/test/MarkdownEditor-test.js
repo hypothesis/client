@@ -685,6 +685,14 @@ describe('MarkdownEditor', () => {
     });
   });
 
+  it('shows "Aa?" in the "Formatting help" link', () => {
+    const wrapper = createComponent();
+    const helpLink = wrapper.find('Link[aria-label="Formatting help"]');
+
+    assert.equal(helpLink.text(), 'Aa?');
+    assert.equal(helpLink.prop('title'), 'Formatting help');
+  });
+
   context('when @mentions are enabled', () => {
     function keyDownInTextarea(wrapper, key) {
       const textarea = wrapper.find('textarea');

@@ -11,7 +11,6 @@ import {
   EditorQuoteIcon,
   EditorTextBoldIcon,
   EditorTextItalicIcon,
-  HelpIcon,
   ImageIcon,
   InfoIcon,
   LinkIcon,
@@ -517,7 +516,8 @@ function Toolbar({
       <div className="grow flex justify-end">
         {showHelpLink && (
           <Link
-            classes="text-grey-7 hover:!text-grey-7"
+            // Same colors as the "Preview" button.
+            classes="text-grey-7 hover:!text-grey-9"
             href="https://web.hypothes.is/help/formatting-annotations-with-markdown/"
             target="_blank"
             title="Formatting help"
@@ -532,7 +532,7 @@ function Toolbar({
                 'px-2 py-2.5 touch:p-0',
               )}
             >
-              <HelpIcon className="w-2.5 h-2.5" />
+              Aa?
             </div>
           </Link>
         )}
