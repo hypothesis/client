@@ -158,6 +158,49 @@ describe('Toolbar', () => {
     assert.calledWith(createAnnotation, 'point');
   });
 
+  describe('image annotation buttons', () => {
+    const classesOf = (wrapper, testId) =>
+      wrapper.find(`button[data-testid="${testId}"]`).getDOMNode().classList;
+
+    it('makes the rect and point buttons touch if both are shown', () => {
+      const wrapper = createToolbar({
+        supportedTools: ['selection', 'rect', 'point'],
+      });
+
+      // Both buttons share a container which has no spacing between them.
+      const group = wrapper.find('[data-testid="image-annotation-tools"]');
+      assert.isTrue(group.exists('button[data-testid="rect-annotation"]'));
+      assert.isTrue(group.exists('button[data-testid="point-annotation"]'));
+
+      const rect = classesOf(wrapper, 'rect-annotation');
+      assert.isTrue(rect.contains('rounded-t'));
+      assert.isFalse(rect.contains('rounded'));
+
+      const point = classesOf(wrapper, 'point-annotation');
+      assert.isTrue(point.contains('rounded-b'));
+      assert.isTrue(point.contains('border-t-0'));
+      assert.isFalse(point.contains('rounded'));
+    });
+
+    ['rect', 'point'].forEach(tool => {
+      it('keeps a lone image annotation button fully rounded', () => {
+        const wrapper = createToolbar({
+          supportedTools: ['selection', tool],
+        });
+
+        const classes = classesOf(wrapper, `${tool}-annotation`);
+        assert.isTrue(classes.contains('rounded'));
+        assert.isFalse(classes.contains('rounded-t'));
+        assert.isFalse(classes.contains('rounded-b'));
+      });
+    });
+
+    it('does not render the group if no image annotation tool is supported', () => {
+      const wrapper = createToolbar({ supportedTools: ['selection'] });
+      assert.isFalse(wrapper.exists('[data-testid="image-annotation-tools"]'));
+    });
+  });
+
   it('displays active tool as pressed', () => {
     const wrapper = createToolbar({
       supportedTools: ['selection', 'rect', 'point'],
