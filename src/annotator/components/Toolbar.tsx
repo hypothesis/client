@@ -86,6 +86,11 @@ type ToolbarButtonProps = PresentationalProps &
     pressedBackground?: boolean;
     /** True if the button is currently pressed/active. */
     pressed?: boolean;
+    /**
+     * Position of the button in a pair of buttons that touch each other.
+     * Unset for buttons that stand alone.
+     */
+    position?: 'top' | 'bottom';
   };
 
 /**
@@ -94,17 +99,25 @@ type ToolbarButtonProps = PresentationalProps &
 function ToolbarButton({
   icon: Icon,
   pressedBackground = true,
+  position,
   ...buttonProps
 }: ToolbarButtonProps) {
   return (
     <Button
       classes={classnames(
-        'justify-center rounded',
-        // On mobile, 40px is slightly smaller than the 44px minimum we usually
-        // use, but works in this context as the buttons have spacing between
-        // them. The width is not changed on mobile as this requires additional
-        // work to make the whole toolbar wider.
-        'w-[30px] h-[30px] touch:h-[40px]',
+        'justify-center w-[30px] h-[30px]',
+        {
+          // On mobile, 40px is slightly smaller than the 44px minimum we
+          // usually use, but works in this context as the buttons have spacing
+          // between them. The width is not changed on mobile as this requires
+          // additional work to make the whole toolbar wider.
+          'rounded touch:h-[40px]': !position,
+          // Buttons that touch have no spacing, so use the full 44px minimum.
+          // Raise the focused button so its ring is not covered by the other.
+          'touch:h-[44px] relative focus-visible:z-1': position,
+          'rounded-t': position === 'top',
+          'rounded-b border-t-0': position === 'bottom',
+        },
         'shadow border bg-white text-grey-6 hover:text-grey-9',
         pressedBackground && 'aria-pressed:bg-grey-3',
       )}
@@ -236,6 +249,12 @@ export default function Toolbar({
   onActivateMoveMode,
   onActivatePointMoveMode,
 }: ToolbarProps) {
+  // The image annotation buttons touch each other when both are shown.
+  const imageTools = supportedTools.filter(
+    tool => tool === 'rect' || tool === 'point',
+  );
+  const imageToolsTouch = imageTools.length === 2;
+
   return (
     <div
       className={classnames(
@@ -322,49 +341,55 @@ export default function Toolbar({
                 onClick={() => createAnnotation('selection')}
               />
             )}
-            {supportedTools.includes('rect') && (
-              <ToolbarButton
-                data-testid="rect-annotation"
-                pressed={activeTool === 'rect'}
-                title={getRectAnnotationButtonTitle(
-                  keyboardActive,
-                  activeTool,
-                  keyboardMode ?? null,
+            {imageTools.length > 0 && (
+              <div data-testid="image-annotation-tools">
+                {supportedTools.includes('rect') && (
+                  <ToolbarButton
+                    data-testid="rect-annotation"
+                    position={imageToolsTouch ? 'top' : undefined}
+                    pressed={activeTool === 'rect'}
+                    title={getRectAnnotationButtonTitle(
+                      keyboardActive,
+                      activeTool,
+                      keyboardMode ?? null,
+                    )}
+                    icon={
+                      keyboardActive && activeTool === 'rect'
+                        ? ((() => (
+                            <KeyboardModeIcon mode={keyboardMode ?? 'rect'} />
+                          )) as IconComponent)
+                        : SelectionIcon
+                    }
+                    onClick={() => {
+                      if (keyboardActive && activeTool === 'rect') {
+                        onModeClick?.();
+                      } else {
+                        createAnnotation(activeTool === 'rect' ? null : 'rect');
+                      }
+                    }}
+                    onKeyDown={createEnterActivateHandler(
+                      onActivateMoveMode,
+                      keyboardActive,
+                    )}
+                  />
                 )}
-                icon={
-                  keyboardActive && activeTool === 'rect'
-                    ? ((() => (
-                        <KeyboardModeIcon mode={keyboardMode ?? 'rect'} />
-                      )) as IconComponent)
-                    : SelectionIcon
-                }
-                onClick={() => {
-                  if (keyboardActive && activeTool === 'rect') {
-                    onModeClick?.();
-                  } else {
-                    createAnnotation(activeTool === 'rect' ? null : 'rect');
-                  }
-                }}
-                onKeyDown={createEnterActivateHandler(
-                  onActivateMoveMode,
-                  keyboardActive,
+                {supportedTools.includes('point') && (
+                  <ToolbarButton
+                    data-testid="point-annotation"
+                    position={imageToolsTouch ? 'bottom' : undefined}
+                    pressed={activeTool === 'point'}
+                    title="Pin annotation"
+                    icon={PinIcon}
+                    onClick={() =>
+                      createAnnotation(activeTool === 'point' ? null : 'point')
+                    }
+                    onKeyDown={createEnterActivateHandler(
+                      onActivatePointMoveMode,
+                      keyboardActive,
+                    )}
+                  />
                 )}
-              />
-            )}
-            {supportedTools.includes('point') && (
-              <ToolbarButton
-                data-testid="point-annotation"
-                pressed={activeTool === 'point'}
-                title="Pin annotation"
-                icon={PinIcon}
-                onClick={() =>
-                  createAnnotation(activeTool === 'point' ? null : 'point')
-                }
-                onKeyDown={createEnterActivateHandler(
-                  onActivatePointMoveMode,
-                  keyboardActive,
-                )}
-              />
+              </div>
             )}
           </div>
           <StatusNotifier highlightsVisible={showHighlights} />
