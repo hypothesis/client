@@ -320,6 +320,34 @@ describe('annotator/anchoring/types', () => {
           suffix: text.slice(pos + quote.length, pos + quote.length + 32),
         });
       });
+
+      it('does not split a surrogate pair at the suffix boundary', () => {
+        // U+1D465 (math italic x) is two code units. Position it so the
+        // 32-code-unit suffix would end between its two halves.
+        const mathX = '\u{1D465}';
+        container.textContent = `quote${'x'.repeat(31)}${mathX} rest`;
+        const range = TextRange.fromOffsets(container, 0, 5).toRange();
+
+        const anchor = TextQuoteAnchor.fromRange(container, range);
+
+        assert.equal(anchor.context.suffix, `${'x'.repeat(31)}${mathX}`);
+      });
+
+      it('does not split a surrogate pair at the prefix boundary', () => {
+        // Position U+1D465 so the 32-code-unit prefix would start between
+        // its two halves.
+        const mathX = '\u{1D465}';
+        container.textContent = `${mathX}${'y'.repeat(31)}quote`;
+        const range = TextRange.fromOffsets(
+          container,
+          container.textContent.length - 5,
+          container.textContent.length,
+        ).toRange();
+
+        const anchor = TextQuoteAnchor.fromRange(container, range);
+
+        assert.equal(anchor.context.prefix, `${mathX}${'y'.repeat(31)}`);
+      });
     });
 
     describe('#fromSelector', () => {

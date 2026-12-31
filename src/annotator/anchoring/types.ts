@@ -199,16 +199,42 @@ export class TextQuoteAnchor {
     const contextLen = 32;
 
     const exact = renderedTextFromRange(range);
+
+    // Move the context boundaries outwards by one code unit if they would
+    // split a surrogate pair, so the prefix/suffix never contain a lone
+    // surrogate. A lone surrogate is not valid Unicode text and makes the
+    // annotation fail to save when the quote sits near a non-BMP character
+    // (eg. a math-italic variable from MathJax) at the context boundary.
+    const isHighSurrogate = (code: number) => code >= 0xd800 && code <= 0xdbff;
+    const isLowSurrogate = (code: number) => code >= 0xdc00 && code <= 0xdfff;
+
+    let prefixStart = Math.max(0, rawStart - contextLen);
+    if (
+      prefixStart > 0 &&
+      isLowSurrogate(rawText.charCodeAt(prefixStart)) &&
+      isHighSurrogate(rawText.charCodeAt(prefixStart - 1))
+    ) {
+      prefixStart -= 1;
+    }
     const prefixRange = TextRange.fromOffsets(
       root,
-      Math.max(0, rawStart - contextLen),
+      prefixStart,
       rawStart,
     ).toRange();
     const prefix = renderedTextFromRange(prefixRange);
+
+    let suffixEnd = Math.min(rawText.length, rawEnd + contextLen);
+    if (
+      suffixEnd < rawText.length &&
+      isHighSurrogate(rawText.charCodeAt(suffixEnd - 1)) &&
+      isLowSurrogate(rawText.charCodeAt(suffixEnd))
+    ) {
+      suffixEnd += 1;
+    }
     const suffixRange = TextRange.fromOffsets(
       root,
       rawEnd,
-      Math.min(rawText.length, rawEnd + contextLen),
+      suffixEnd,
     ).toRange();
     const suffix = renderedTextFromRange(suffixRange);
 
